@@ -1,0 +1,90 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f7fa;
+  color: #333;
+}
+
+.faq {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.faq h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.accordion {
+  margin-bottom: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.accordion-question {
+  width: 100%;
+  background: #fff;
+  border: none;
+  outline: none;
+  text-align: left;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s ease;
+}
+
+.accordion-question:hover {
+  background: #f0f8ff;
+}
+
+.accordion-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  background: #fafafa;
+  padding: 0 15px;
+}
+
+.accordion-answer p {
+  margin: 10px 0;
+}
+
+.accordion-question[aria-expanded="true"] + .accordion-answer {
+  max-height: 150px;
+  padding: 15px;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.accordion-question[aria-expanded="true"] .arrow {
+  transform: rotate(180deg);
+}
+@media (max-width: 600px) {
+  .faq {
+    padding: 10px;
+    margin: 20px;
+  }
+
+  .accordion-question {
+    font-size: 1rem;
+    padding: 10px;
+  }
+
+  .accordion-answer {
+    padding: 0 10px;
+  }
+
+  .accordion-question[aria-expanded="true"] + .accordion-answer {
+    padding: 10px;
+  }
+}
